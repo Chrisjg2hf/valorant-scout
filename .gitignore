@@ -1,0 +1,1 @@
+# Licensed GRID data — never commit\nstl-hackathon-2026-grid-starter/\n*.zst\n*.jsonl\n*.parquet\n*.sqlite\n*.duckdb\nraw/\nmeta/\n__pycache__/\n

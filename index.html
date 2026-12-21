@@ -1,0 +1,8 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VALORANT Scout — Cloud9 x JetBrains</title><link rel="stylesheet" href="styles.css"></head><body>
+<header><h1>🎯 VALORANT Scout</h1><p>Utility &amp; Operator tendencies from official GRID data (aggregates only)</p><p id="sample"></p></header>
+<section class="controls"><label>Map <select id="map"></select></label><label>Ability <select id="ability"></select></label>
+<label>Layer <select id="layer"><option value="ability">Ability casts</option><option value="operator">Operator positions</option></select></label></section>
+<main><canvas id="heat" width="720" height="520"></canvas><aside id="cards"></aside></main>
+<footer>Sampled from cloud9esports/stl-hackathon-2026-grid-starter. Raw GRID data is licensed for the hackathon and is not redistributed here; only aggregate counts are shown. See METHODOLOGY.md.</footer>
+<script src="app.js"></script></body></html>
