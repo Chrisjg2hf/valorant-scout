@@ -5,7 +5,7 @@ fetch('data/aggregates.json').then(r=>r.json()).then(d=>{D=d;
  $('ability').innerHTML=Object.keys(d.abilities).map(a=>`<option>${a}</option>`).join('');
  ['map','ability','layer'].forEach(i=>$(i).onchange=draw);draw();});
 function draw(){const m=$('map').value,ab=$('ability').value,layer=$('layer').value;
- const pts=layer==='operator'?D.operator.heat.filter(h=>h.map===m):D.heat.filter(h=>h.map===m&&h.ability===ab);
+ const pts=layer==='operator'?D.operator.heat.filter(h=>h.map.toLowerCase()===m):D.heat.filter(h=>h.map===m&&h.ability===ab);
  const c=$('heat'),x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);
  x.strokeStyle='#24365c';for(let i=0;i<18;i++){x.beginPath();x.moveTo(i*40,0);x.lineTo(i*40,520);x.stroke();x.beginPath();x.moveTo(0,i*40);x.lineTo(720,i*40);x.stroke();}
  if(!pts.length){x.fillStyle='#fff';x.fillText('No sample cells for this filter — try another map/ability.',20,40);}
