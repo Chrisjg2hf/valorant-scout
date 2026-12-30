@@ -6,7 +6,7 @@ def stream(path):
     p=subprocess.Popen(["zstd","-dc",path],stdout=subprocess.PIPE,text=True)
     for line in p.stdout:
         try: yield json.loads(line)
-        except: pass
+        except json.JSONDecodeError: pass
 def main():
     a=argparse.ArgumentParser(); a.add_argument("--supp"); a.add_argument("--events"); a.add_argument("--games"); a.add_argument("--out",default="data/aggregates.json"); args=a.parse_args()
     maps={}
@@ -16,7 +16,7 @@ def main():
     bins=collections.Counter(); ability=collections.Counter(); mapn=collections.Counter(); casts=0; series=set()
     for f in sorted(glob.glob(os.path.join(args.supp,"*.zst"))):
         for d in stream(f):
-            pos=(d.get("interpolated") or {}).get("position"); 
+            pos=(d.get("interpolated") or {}).get("position")
             if not pos or d.get("quality") not in ("ok",None): continue
             m=maps.get(d["game_id"],"Unknown"); casts+=1; series.add(d["series_id"])
             ability[d["ability"]]+=1; mapn[m]+=1
